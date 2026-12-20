@@ -1,0 +1,16 @@
+-- 1341. Movie Rating
+-- https://leetcode.com/problems/movie-rating/
+--
+-- Tables:
+--   Movies(movie_id PK, title)
+--   Users(user_id PK, name)
+--   MovieRating(movie_id, user_id, rating, created_at), PK (movie_id, user_id)
+--
+-- Return a single column `results` with two rows:
+--   1) name of the user who rated the greatest number of movies
+--      (tie -> lexicographically smaller name)
+--   2) title of the movie with the highest average rating in February 2020
+--      (tie -> lexicographically smaller title)
+--
+-- Write your solution below.
+
