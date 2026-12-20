@@ -14,3 +14,19 @@
 --
 -- Write your solution below.
 
+(select
+    u.name as results
+from Users u
+join MovieRating m on u.user_id=m.user_id
+group by m.user_id, u.name
+order by COUNT(*) desc, u.name
+limit 1)
+union all
+(select
+    mo.title
+from Movies mo
+join MovieRating m on mo.movie_id=m.movie_id
+where m.created_at >= '2020-02-01' and m.created_at < '2020-03-01'
+group by m.movie_id, mo.title
+order by AVG(m.rating) desc, mo.title
+limit 1);
