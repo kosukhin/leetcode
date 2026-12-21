@@ -11,3 +11,20 @@
 -- WITHOUT collapsing rows the way GROUP BY does.
 --
 -- Write your experiments and the final query below.
+
+WITH stats AS (
+    SELECT
+        t.request_at,
+        t.status,
+        COUNT(*) OVER (PARTITION BY t.request_at) AS day_total,
+        SUM(CASE WHEN (t.status <> 'completed') THEN 1 ELSE 0 END) OVER (PARTITION BY t.request_at) as cancelled_per_day
+    FROM Trips t
+    JOIN Users c ON c.users_id=t.client_id
+    JOIN Users d ON d.users_id=t.driver_id
+    WHERE c.banned <> 'Yes' AND d.banned <> 'Yes' AND t.request_at >= '2013-10-01' AND t.request_at <= '2013-10-03'
+)
+
+SELECT DISTINCT
+    request_at as Day,
+    ROUND(cancelled_per_day / day_total, 2) as `Cancellation Rate`
+FROM stats
