@@ -1,0 +1,13 @@
+-- 262. Trips and Users — alternative solution using window functions.
+-- https://leetcode.com/problems/trips-and-users/
+--
+-- Goal: same result as solution.sql (Day, Cancellation Rate),
+-- but compute per-day totals with window functions instead of GROUP BY.
+--
+-- Window function idea:
+--   COUNT(*) OVER (PARTITION BY request_at)
+--   SUM(...) OVER (PARTITION BY request_at)
+-- compute an aggregate for each row over its "partition" (here: same day),
+-- WITHOUT collapsing rows the way GROUP BY does.
+--
+-- Write your experiments and the final query below.
