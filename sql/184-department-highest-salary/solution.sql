@@ -1,0 +1,11 @@
+-- 184. Department Highest Salary
+-- https://leetcode.com/problems/department-highest-salary/
+--
+-- Tables:
+--   Department(id PK, name)
+--   Employee(id PK, name, salary, departmentId)
+--
+-- Return columns: Department, Employee, Salary — employees with the highest
+-- salary in each department.
+--
+-- Write your solution below.
