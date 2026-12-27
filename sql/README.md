@@ -1,0 +1,1 @@
+[text](https://leetcode.com/quest/database-quest/)
