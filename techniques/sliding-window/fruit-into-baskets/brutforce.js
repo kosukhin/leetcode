@@ -7,13 +7,16 @@
  * @return {number}
  */
 var totalFruit = function(fruits) {
-    // нужно посчитать все комбинации
-    // комбинациями здесь будут массивы от полного массива до подмассивов без первого элемента
-    // Как результат вернуть длину максимального подмассива
-    const acceptable = [];
-    let currentAcceptableVariant = 0;
+    let maxLen = 0;
     for(let i = 0; i < fruits.length; i++) {
-        
+        for(let j = i; j < fruits.length; j++) {
+            const set = new Set(fruits.slice(i, j + 1));
+            if (set.size <= 2) {
+                maxLen = Math.max(maxLen, i - j + 1);
+            } else {
+                break;
+            }
+        }
     }
 };
 
