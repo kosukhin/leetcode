@@ -1,0 +1,11 @@
+[
+  {
+    "adapter": "JavaScript",
+    "label": "Debug current Node file",
+    "runtimeExecutable": "/home/kosuha/.nvm/versions/node/v22.23.2/bin/node",
+    "type": "node",
+    "request": "launch",
+    "program": "$ZED_FILE",
+    "skipFiles": ["<node_internals>/**"]
+  }
+]
