@@ -39,7 +39,7 @@ var longestConsecutive = function(nums) {
         }
     }
     
-    return Math.max(...Object.values(sizes));
+    return Math.max(0, ...Object.values(sizes));
 };
 
 function run(fn, expected, ...args) {
@@ -55,3 +55,4 @@ function run(fn, expected, ...args) {
 (run(longestConsecutive, 4, [100,4,200,1,3,2]));
 (run(longestConsecutive, 9, [0,3,7,2,5,8,4,6,0,1]));
 (run(longestConsecutive, 3, [1,0,1,2]));
+(run(longestConsecutive, 0, []));
