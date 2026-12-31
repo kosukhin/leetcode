@@ -1,0 +1,26 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Run Current JS File",
+			"type": "node",
+			"request": "launch",
+			"program": "${file}",
+			"runtimeExecutable": "/home/kosuha/.nvm/versions/node/v22.23.2/bin/node",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"skipFiles": ["<node_internals>/**"],
+			"stopOnEntry": true
+		},
+		{
+			"name": "Run Current JS File (no stop on entry)",
+			"type": "node",
+			"request": "launch",
+			"program": "${file}",
+			"runtimeExecutable": "/home/kosuha/.nvm/versions/node/v22.23.2/bin/node",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"skipFiles": ["<node_internals>/**"]
+		}
+	]
+}
