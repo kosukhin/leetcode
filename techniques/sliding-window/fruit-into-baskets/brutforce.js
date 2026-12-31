@@ -12,21 +12,25 @@ var totalFruit = function(fruits) {
         for(let j = i; j < fruits.length; j++) {
             const set = new Set(fruits.slice(i, j + 1));
             if (set.size <= 2) {
-                maxLen = Math.max(maxLen, i - j + 1);
+                maxLen = Math.max(maxLen, j - i + 1);
             } else {
                 break;
             }
         }
     }
+    return maxLen;
 };
 
-function run(fn, ...args) {
+function run(fn, expected, ...args) {
+    const result = fn(...args);
     console.log('=====================');
-    console.log('RUN: ', ...args);
-    console.log('RESULT:', fn(...args));
+    console.log('ARGS: ', ...args);
+    console.log('EXPECTED: ', expected)
+    console.log('RESULT:', result);
+    console.log('MARK: ', result === expected ? 'Correct' : 'Wrong');
     console.log('=====================');
 }
 
-(run(totalFruit, [1,2,1]));
-(run(totalFruit, [0,1,2,2]));
-(run(totalFruit, [1,2,3,2,2]));
+(run(totalFruit, 3, [1,2,1]));
+(run(totalFruit, 3, [0,1,2,2]));
+(run(totalFruit, 4, [1,2,3,2,2]));
